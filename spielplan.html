@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spielplan</title>
+<style>
+  :root {
+    --navy: #1b344d;
+    --ink: #344456;
+    --panel: #f1f3f6;
+    --border: #d5dbe2;
+    --paper: #ffffff;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 28px;
+    background: #e9edf1;
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  .page {
+    width: min(100%, 1120px);
+    margin: 0 auto;
+    padding: 18px;
+    background: var(--paper);
+    box-shadow: 0 8px 28px rgba(20, 35, 50, .12);
+  }
+
+  .toolbar {
+    width: min(100%, 1120px);
+    margin: 0 auto 14px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  button {
+    border: 0;
+    border-radius: 7px;
+    padding: 10px 15px;
+    background: var(--navy);
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  button.secondary { background: #647386; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px 10px;
+  }
+
+  .game {
+    min-height: 142px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    break-inside: avoid;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .game-title {
+    background: var(--navy);
+    color: #fff;
+    padding: 8px 11px;
+    font-size: 15px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: .1px;
+  }
+
+  .details {
+    padding: 8px 11px 9px;
+    display: grid;
+    gap: 8px;
+    font-size: 12.5px;
+    line-height: 1.35;
+  }
+
+  .detail { margin: 0; }
+
+  .label {
+    font-weight: 400;
+    color: #526174;
+  }
+
+  [contenteditable="true"]:focus {
+    outline: 2px solid #8aa7c2;
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  @page {
+    size: A4 landscape;
+    margin: 8mm;
+  }
+
+  @media print {
+    body {
+      padding: 0;
+      background: white;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .toolbar { display: none; }
+
+    .page {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      box-shadow: none;
+    }
+
+    .grid { gap: 7px 8px; }
+    .game { min-height: 0; }
+
+    .game-title {
+      padding: 7px 9px;
+      font-size: 13px;
+    }
+
+    .details {
+      padding: 7px 9px 8px;
+      gap: 6px;
+      font-size: 10.5px;
+      line-height: 1.3;
+    }
+  }
+
+  @media screen and (max-width: 650px) {
+    body { padding: 10px; }
+    .page { padding: 10px; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<main class="page">
+<section class="grid">
+
+  <!-- 1. SPIEL -->
+  <article class="game">
+    <header class="game-title" contenteditable="true">1. Spiel</header>
+    <div class="details">
+      <p class="detail" contenteditable="true"><span class="label">Begegnung:</span> 8c – 9Mb</p>
+      <p class="detail" contenteditable="true"><span class="label">König:</span> Karol</p>
+      <p class="detail" contenteditable="true"><span class="label">Mädchen:</span> Nikita · Antonia</p>
+      <p class="detail" contenteditable="true"><span class="label">Jungen:</span> Lorenz · Leo · Johann · Dominik · Jure · Jonas S. · Jonas R.</p>
+      <p class="detail" contenteditable="true"><span class="label">Bank:</span> Jonas W.</p>
+      <p class="detail" contenteditable="true"><span class="label">Spielfeld:</span> 1</p>
+      <p class="detail" contenteditable="true"><span class="label">Zeit:</span> 08:59</p>
+    </div>
+  </article>
+
+  <!-- 2. SPIEL -->
+  <article class="game">
+    <header class="game-title" contenteditable="true">2. Spiel</header>
+    <div class="details">
+      <p class="detail" contenteditable="true"><span class="label">Begegnung:</span> 8b – 9Mb</p>
+      <p class="detail" contenteditable="true"><span class="label">König:</span> Karol</p>
+      <p class="detail" contenteditable="true"><span class="label">Mädchen:</span> Ivy · Emilia</p>
+      <p class="detail" contenteditable="true"><span class="label">Jungen:</span> Lorenz · Leo · Johann · Dominik · Jure · Jonas W. · Jonas R.</p>
+      <p class="detail" contenteditable="true"><span class="label">Bank:</span> Jonas S.</p>
+      <p class="detail" contenteditable="true"><span class="label">Spielfeld:</span> 1</p>
+      <p class="detail" contenteditable="true"><span class="label">Zeit:</span> 09:25</p>
+    </div>
+  </article>
+
+  <!-- 3. SPIEL -->
+  <article class="game">
+    <header class="game-title" contenteditable="true">3. Spiel</header>
+    <div class="details">
+      <p class="detail" contenteditable="true"><span class="label">Begegnung:</span> 8M – 9Mb</p>
+      <p class="detail" contenteditable="true"><span class="label">König:</span> Jure</p>
+      <p class="detail" contenteditable="true"><span class="label">Mädchen:</span> Lea · Leonie</p>
+      <p class="detail" contenteditable="true"><span class="label">Jungen:</span> Lorenz · Leo · Johann · Dominik · Karol · Jonas W. · Jonas S.</p>
+      <p class="detail" contenteditable="true"><span class="label">Bank:</span> Jonas R.</p>
+      <p class="detail" contenteditable="true"><span class="label">Spielfeld:</span> 1</p>
+      <p class="detail" contenteditable="true"><span class="label">Zeit:</span> 10:04</p>
+    </div>
+  </article>
+
+  <!-- 4. SPIEL -->
+  <article class="game">
+    <header class="game-title" contenteditable="true">4. Spiel</header>
+    <div class="details">
+      <p class="detail" contenteditable="true"><span class="label">Begegnung:</span> Werden wir sehen</p>
+      <p class="detail" contenteditable="true"><span class="label">König:</span> Jure</p>
+      <p class="detail" contenteditable="true"><span class="label">Mädchen:</span> Amelia · Nejra</p>
+      <p class="detail" contenteditable="true"><span class="label">Jungen:</span> Lorenz · Leo · Jonas R. · Dominik · Karol · Jonas W. · Jonas S.</p>
+      <p class="detail" contenteditable="true"><span class="label">Bank:</span> Johann</p>
+      <p class="detail" contenteditable="true"><span class="label">Spielfeld:</span> 1</p>
+      <p class="detail" contenteditable="true"><span class="label">Zeit:</span> 10:50 oder 11:05</p>
+    </div>
+  </article>
+
+  <!-- 5. SPIEL -->
+  <article class="game">
+    <header class="game-title" contenteditable="true">5. Spiel</header>
+    <div class="details">
+      <p class="detail" contenteditable="true"><span class="label">Begegnung:</span> Werden wir sehen</p>
+      <p class="detail" contenteditable="true"><span class="label">König:</span> Karol</p>
+      <p class="detail" contenteditable="true"><span class="label">Mädchen:</span> Lea · Nejra</p>
+      <p class="detail" contenteditable="true"><span class="label">Jungen:</span> Lorenz · Leo · Johann · Dominik · Jure · Jonas W. · Jonas S.</p>
+      <p class="detail" contenteditable="true"><span class="label">Bank:</span> Jonas R.</p>
+      <p class="detail" contenteditable="true"><span class="label">Spielfeld:</span> 1</p>
+      <p class="detail" contenteditable="true"><span class="label">Zeit:</span> 11:20</p>
+    </div>
+  </article>
+
+  <!-- 6. SPIEL -->
+  <article class="game">
+    <header class="game-title" contenteditable="true">6. Spiel</header>
+    <div class="details">
+      <p class="detail" contenteditable="true"><span class="label">Begegnung:</span> Werden wir speichern</p>
+      <p class="detail" contenteditable="true"><span class="label">König:</span> Jure</p>
+      <p class="detail" contenteditable="true"><span class="label">Mädchen:</span> Lea · Amelia</p>
+      <p class="detail" contenteditable="true"><span class="label">Jungen:</span> Lorenz · Leo · Jonas R. · Dominik · Johann · Jonas W. · Jonas S.</p>
+      <p class="detail" contenteditable="true"><span class="label">Bank:</span> Karol</p>
+      <p class="detail" contenteditable="true"><span class="label">Spielfeld:</span> 1</p>
+      <p class="detail" contenteditable="true"><span class="label">Zeit:</span> 11:40</p>
+    </div>
+  </article>
+
+</section>
+</main>
+</body>
+</html>
